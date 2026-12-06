@@ -77,7 +77,7 @@ export class Input {
     }
     const p = this.toGame(e);
     // Klik meter minyak = turunkan sumbu lentera.
-    if (p.y >= 10 && p.y <= 36 && p.x >= 828 && p.x <= 1012) {
+    if (p.y >= 10 && p.y <= 36 && p.x >= 818 && p.x <= 982) {
       game.sound.ensure();
       if (game.state.lowerWick()) game.sound.click();
       else game.sound.wrong();

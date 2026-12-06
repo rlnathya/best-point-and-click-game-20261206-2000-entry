@@ -46,7 +46,7 @@ export const ROOMS = {
       { id: 'window', label: 'Jendela Bulan', verb: 'Lihat jendela', x: 120, y: 110, w: 200, h: 260 },
       { id: 'chest', label: 'Peti Besi', verb: 'Buka peti', x: 520, y: 400, w: 240, h: 130 },
       { id: 'stairs', label: 'Tangga Menara', verb: 'Naik ke menara', x: 940, y: 160, w: 200, h: 360 },
-      { id: 'back', label: 'Kembali ke Arsip', verb: 'Kembali ke arsip', x: 40, y: 560, w: 160, h: 80 },
+      { id: 'back', label: 'Kembali ke Arsip', verb: 'Kembali ke arsip', x: 40, y: 460, w: 160, h: 70 },
     ],
   },
   menara: {
@@ -56,7 +56,7 @@ export const ROOMS = {
       { id: 'logdesk', label: 'Meja Log', verb: 'Baca meja log', x: 480, y: 330, w: 320, h: 190 },
       { id: 'bigmap', label: 'Peta Dinding', verb: 'Periksa peta', x: 880, y: 100, w: 260, h: 220 },
       { id: 'biglamp', label: 'Lentera Besar', verb: 'Nyalakan lentera', x: 120, y: 120, w: 180, h: 300 },
-      { id: 'down', label: 'Turun ke Lorong', verb: 'Turun ke lorong', x: 40, y: 560, w: 160, h: 80 },
+      { id: 'down', label: 'Turun ke Lorong', verb: 'Turun ke lorong', x: 40, y: 460, w: 160, h: 70 },
     ],
   },
 };

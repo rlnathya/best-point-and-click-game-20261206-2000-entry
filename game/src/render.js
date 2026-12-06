@@ -243,17 +243,17 @@ export class Renderer {
     ctx.fillText(`Teka-teki ${st.puzzlesSolved}/9  •  Petunjuk ${game.dialogue.cluesFound.length}/12`, 800, 30);
     // Meter minyak lentera
     ctx.fillStyle = '#2b2118';
-    roundRect(ctx, 830, 12, 180, 22, 8);
+    roundRect(ctx, 820, 12, 160, 22, 8);
     ctx.fill();
-    const oilW = 176 * (st.oil / 100);
+    const oilW = 156 * (st.oil / 100);
     ctx.fillStyle = st.dim ? '#ff7a3c' : '#ffb347';
-    if (oilW > 2) { roundRect(ctx, 832, 14, oilW, 18, 6); ctx.fill(); }
+    if (oilW > 2) { roundRect(ctx, 822, 14, oilW, 18, 6); ctx.fill(); }
     ctx.fillStyle = '#e8dcc0';
     ctx.font = '13px Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`Minyak ${st.oil}%`, 1020, 29);
-    ctx.fillText(`Korek ×${st.matches}`, 1080, 29);
-    ctx.fillText('[J] Jurnal', 1180, 29);
+    ctx.fillText(`Minyak ${st.oil}%`, 990, 29);
+    ctx.fillText(`Korek ×${st.matches}`, 1078, 29);
+    ctx.fillText('[J] Jurnal', 1160, 29);
     ctx.textAlign = 'left';
     // Pesan aksi (tengah atas)
     if (st.message && Date.now() < st.messageUntil) {
@@ -373,7 +373,7 @@ export class Renderer {
     g.addColorStop(1, '#120d08');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    drawLampGlow(ctx, 640, 160, 100);
+    drawLampGlow(ctx, 640, 250, 30);
     drawRani(ctx, 640, 420, 1.8, true);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffd97a';
