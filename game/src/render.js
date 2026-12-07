@@ -39,18 +39,70 @@ export class Renderer {
       ctx.fillRect(0, 540, VIEW_W, 180);
       ctx.fillStyle = 'rgba(0,0,0,0.25)';
       for (let x = 0; x < VIEW_W; x += 90) ctx.fillRect(x, 540, 3, 180);
-      // Rak buku
+      // Rak buku — punggung buku bervariasi tinggi, ada yang miring.
       ctx.fillStyle = '#3a2415';
       ctx.fillRect(60, 150, 240, 300);
+      const bookCols = ['#7d2e3d', '#2e4a6b', '#5a6b2e', '#8a6d2f', '#4a2e5a', '#a8542e'];
       for (let shelf = 0; shelf < 4; shelf++) {
         const sy = 170 + shelf * 72;
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.fillRect(68, sy + 52, 224, 6);
         ctx.fillStyle = '#54341c';
         ctx.fillRect(68, sy + 52, 224, 8);
-        for (let b = 0; b < 8; b++) {
-          ctx.fillStyle = ['#7d2e3d', '#2e4a6b', '#5a6b2e', '#8a6d2f', '#4a2e5a'][ (shelf * 8 + b) % 5];
-          ctx.fillRect(74 + b * 27, sy, 22, 52);
+        let bx = 74;
+        let n = 0;
+        while (bx < 278) {
+          const bw = 16 + ((shelf * 7 + bx) % 3) * 4;
+          const bh = 42 + ((shelf * 13 + bx) % 3) * 5;
+          const col = bookCols[(shelf * 5 + n) % bookCols.length];
+          ctx.save();
+          ctx.translate(bx + bw / 2, sy + 52);
+          if ((bx + shelf * 31) % 89 < 12) ctx.rotate(0.12);
+          ctx.fillStyle = col;
+          ctx.fillRect(-bw / 2, -bh, bw, bh);
+          ctx.fillStyle = 'rgba(232,220,192,0.85)';
+          ctx.fillRect(-bw / 2 + 3, -bh + 8, bw - 6, 2);
+          ctx.fillRect(-bw / 2 + 3, -bh + 14, bw - 6, 2);
+          ctx.restore();
+          bx += bw + 2;
+          n++;
+        }
+        if (shelf === 3) {
+          ctx.fillStyle = '#2e4a6b';
+          ctx.fillRect(74, sy + 30, 60, 10);
+          ctx.fillStyle = '#8a6d2f';
+          ctx.fillRect(78, sy + 20, 52, 10);
         }
       }
+      // Peta Nusantara berbingkai di dinding
+      ctx.fillStyle = '#8a6d2f';
+      ctx.fillRect(736, 116, 134, 144);
+      ctx.fillStyle = PALETTE.paper;
+      ctx.fillRect(742, 122, 122, 132);
+      ctx.strokeStyle = '#2b2118';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(750, 230);
+      ctx.quadraticCurveTo(780, 180, 800, 160);
+      ctx.quadraticCurveTo(830, 190, 856, 150);
+      ctx.stroke();
+      ctx.fillStyle = '#7d2e3d';
+      ctx.beginPath();
+      ctx.arc(800, 160, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2b2118';
+      ctx.font = '11px Georgia, serif';
+      ctx.fillText('NUSANTARA', 762, 246);
+      // Permadani merah di lantai tengah
+      ctx.fillStyle = '#6b2e2e';
+      ctx.beginPath();
+      ctx.ellipse(640, 560, 220, 26, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#d9a441';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(640, 560, 190, 20, 0, 0, Math.PI * 2);
+      ctx.stroke();
       // Meja + laci
       ctx.fillStyle = '#4a2f18';
       ctx.fillRect(890, 380, 240, 140);
@@ -84,6 +136,30 @@ export class Renderer {
       ctx.beginPath();
       ctx.arc(395, 230, 34, 0, Math.PI * 2);
       ctx.fill();
+      // Sinar senja dari jendela menyilang ruangan
+      const beam = ctx.createLinearGradient(330, 90, 700, 540);
+      beam.addColorStop(0, 'rgba(255,170,80,0.20)');
+      beam.addColorStop(1, 'rgba(255,170,80,0)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(330, 100);
+      ctx.lineTo(460, 100);
+      ctx.lineTo(760, 540);
+      ctx.lineTo(560, 540);
+      ctx.closePath();
+      ctx.fill();
+      // Stempel arsip miring di depan meja laci
+      ctx.save();
+      ctx.translate(1060, 445);
+      ctx.rotate(-0.08);
+      ctx.strokeStyle = '#a83c2e';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-52, -12, 104, 24);
+      ctx.fillStyle = '#a83c2e';
+      ctx.font = 'bold 11px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ARSIP KOTA TUA', 0, 4);
+      ctx.restore();
       // Lentera gantung
       drawLampGlow(ctx, 640, 60, game.state.oil);
     } else if (room === 'lorong') {
@@ -195,6 +271,32 @@ export class Renderer {
       ctx.fillStyle = 'rgba(8,10,24,0.55)';
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
     }
+    // Tinta fosfor menyala DI ATAS gelap — harus terlihat jelas.
+    if (dim && room === 'arsip' && game.state.flags.portraitOpen) {
+      ctx.save();
+      ctx.shadowColor = '#7dff9a';
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = '#9fe8a8';
+      ctx.font = 'bold 30px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('1962', 640, 340);
+      ctx.font = 'bold 16px Georgia, serif';
+      ctx.fillText('KUNCI DI BAWAH', 640, 366);
+      ctx.restore();
+      ctx.fillStyle = 'rgba(159,232,168,0.10)';
+      ctx.beginPath();
+      ctx.arc(640, 330, 90, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (dim && room === 'lorong') {
+      ctx.save();
+      ctx.shadowColor = '#7dff9a';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#9fe8a8';
+      ctx.font = 'bold 34px Georgia, serif';
+      ctx.fillText('1962', 150, 330);
+      ctx.restore();
+    }
     drawGrain(ctx, VIEW_W, VIEW_H, 7);
   }
 
@@ -203,29 +305,55 @@ export class Renderer {
     const room = ROOMS[game.state.room];
     for (const hs of room.hotspots) {
       const hovered = game.hover && game.hover.id === hs.id;
+      const cx = hs.x + hs.w / 2, cy = hs.y + hs.h / 2;
       ctx.save();
-      ctx.strokeStyle = hovered ? '#ffd97a' : 'rgba(255,217,122,0.55)';
-      ctx.lineWidth = hovered ? 3 : 1.5;
-      ctx.setLineDash([8, 6]);
-      roundRect(ctx, hs.x, hs.y, hs.w, hs.h, 10);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      // Ikon kecil + label selalu terlihat
-      ctx.fillStyle = hovered ? '#ffd97a' : '#e8dcc0';
+      // Sorotan lembut di area hotspot — bukan kotak garis putus-putus.
+      const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(hs.w, hs.h) * 0.75);
+      g.addColorStop(0, hovered ? 'rgba(255,217,122,0.32)' : 'rgba(255,217,122,0.13)');
+      g.addColorStop(1, 'rgba(255,217,122,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(hs.x - 12, hs.y - 12, hs.w + 24, hs.h + 24);
+      // Titik penanda kecil
+      ctx.fillStyle = hovered ? '#ffd97a' : 'rgba(255,217,122,0.9)';
+      ctx.beginPath();
+      ctx.arc(cx, hs.y + 14, hovered ? 6 : 4, 0, Math.PI * 2);
+      ctx.fill();
+      // Label pil kecil di atas hotspot
       ctx.font = 'bold 15px Georgia, serif';
+      const tw = ctx.measureText(hs.label).width + 26;
+      const lx = Math.max(8, Math.min(VIEW_W - tw - 8, cx - tw / 2));
+      const ly = hs.y - 30;
+      ctx.fillStyle = hovered ? 'rgba(90,64,40,0.95)' : 'rgba(20,14,8,0.78)';
+      roundRect(ctx, lx, ly, tw, 24, 12);
+      ctx.fill();
+      ctx.strokeStyle = hovered ? '#ffd97a' : 'rgba(217,164,65,0.7)';
+      ctx.lineWidth = 1;
+      roundRect(ctx, lx, ly, tw, 24, 12);
+      ctx.stroke();
+      ctx.fillStyle = hovered ? '#ffd97a' : '#e8dcc0';
       ctx.textAlign = 'center';
-      ctx.fillText((hovered ? '▶ ' : '○ ') + hs.label, hs.x + hs.w / 2, hs.y - 8);
+      ctx.fillText((hovered ? '▶ ' : '') + hs.label, lx + tw / 2, ly + 17);
       ctx.restore();
     }
   }
 
   drawCharacters(game) {
     const ctx = this.ctx;
+    const b = game.state.bimo;
+    // Bayangan lantai di bawah tokoh.
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    if (game.state.room === 'arsip') {
+      ctx.beginPath();
+      ctx.ellipse(800, 562, 46, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.ellipse(b.x, b.y + 2, 34, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
     if (game.state.room === 'arsip') {
       const talking = Date.now() - game.lastDialogueAt < 900;
       drawRani(ctx, 800, 560, 1.35, talking);
     }
-    const b = game.state.bimo;
     drawBimo(ctx, b.x, b.y, 1.15, b.walking, b.dir);
   }
 
@@ -255,6 +383,19 @@ export class Renderer {
     ctx.fillText(`Korek ×${st.matches}`, 1078, 29);
     ctx.fillText('[J] Jurnal', 1160, 29);
     ctx.textAlign = 'left';
+    // Label TINTA FOSFOR saat ruangan meredup
+    if (st.dim) {
+      ctx.fillStyle = 'rgba(20,40,20,0.9)';
+      roundRect(ctx, 1090, 54, 174, 26, 13);
+      ctx.fill();
+      ctx.strokeStyle = '#9fe8a8';
+      ctx.lineWidth = 1;
+      roundRect(ctx, 1090, 54, 174, 26, 13);
+      ctx.stroke();
+      ctx.fillStyle = '#9fe8a8';
+      ctx.font = 'bold 13px Georgia, serif';
+      ctx.fillText('✦ TINTA FOSFOR', 1102, 72);
+    }
     // Pesan aksi (tengah atas)
     if (st.message && Date.now() < st.messageUntil) {
       ctx.fillStyle = 'rgba(10,8,6,0.8)';

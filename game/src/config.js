@@ -3,7 +3,7 @@
 // Semua teks cerita orisinal, ditulis untuk game ini.
 
 export const GAME_TITLE = 'ARSIP TUA';
-export const GAME_SUBTITLE = 'Lentera yang Meredup';
+export const GAME_SUBTITLE = 'Tinta Fosfor';
 export const VIEW_W = 1280;
 export const VIEW_H = 720;
 

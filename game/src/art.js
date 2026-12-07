@@ -95,39 +95,96 @@ export function drawPortraitFrame(ctx, x, y, w, h, open) {
   ctx.fillStyle = '#d9a441';
   ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
   if (open) {
-    // Kanvas terangkat: terlihat brankas kecil di baliknya.
-    ctx.fillStyle = '#1a120c';
+    // Kanvas terangkat: brankas baja di baliknya, terbaca jelas.
+    ctx.fillStyle = '#17100a';
     ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = '#3a2a18';
-    ctx.fillRect(x + w * 0.2, y + h * 0.3, w * 0.6, h * 0.4);
-    ctx.fillStyle = PALETTE.gold;
+    // Pintu brankas baja
+    ctx.fillStyle = '#4a4f55';
+    ctx.fillRect(x + 12, y + 14, w - 24, h - 28);
+    ctx.strokeStyle = '#2c3036';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x + 12, y + 14, w - 24, h - 28);
+    // Paku keling di sudut pintu
+    ctx.fillStyle = '#8a8f96';
+    for (const [rx, ry] of [[x + 22, y + 24], [x + w - 22, y + 24], [x + 22, y + h - 24], [x + w - 22, y + h - 24]]) {
+      ctx.beginPath();
+      ctx.arc(rx, ry, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Roda pemutar + gagang
+    ctx.fillStyle = '#2c3036';
     ctx.beginPath();
-    ctx.arc(x + w / 2, y + h * 0.5, 9, 0, Math.PI * 2);
+    ctx.arc(x + w / 2, y + h * 0.42, 22, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = '#c8ccd2';
+    ctx.lineWidth = 3;
+    for (let a = 0; a < 4; a++) {
+      const t = (a * Math.PI) / 2 + 0.4;
+      ctx.beginPath();
+      ctx.moveTo(x + w / 2, y + h * 0.42);
+      ctx.lineTo(x + w / 2 + Math.cos(t) * 20, y + h * 0.42 + Math.sin(t) * 20);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#c8ccd2';
+    ctx.fillRect(x + w / 2 - 30, y + h * 0.66, 60, 7);
+    // Lubang kunci berpendar fosfor
+    ctx.save();
+    ctx.shadowColor = '#7dff9a';
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = '#9fe8a8';
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + h * 0.8, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
     return;
   }
-  // Lukisan penjaga mercusuar: siluet berjubah dengan lentera.
+  // Lukisan penjaga mercusuar: langit senja, laut, dan lentera.
   const g = ctx.createLinearGradient(x, y, x, y + h);
-  g.addColorStop(0, '#2c4a6b');
+  g.addColorStop(0, '#e8a54b');
+  g.addColorStop(0.45, '#2c4a6b');
   g.addColorStop(1, '#101c28');
   ctx.fillStyle = g;
   ctx.fillRect(x, y, w, h);
+  // Bintang
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  for (const [sx, sy] of [[x + w * 0.2, y + h * 0.12], [x + w * 0.8, y + h * 0.08], [x + w * 0.62, y + h * 0.18]]) {
+    ctx.fillRect(sx, sy, 2, 2);
+  }
+  // Laut bergelombang
+  ctx.strokeStyle = 'rgba(207,227,239,0.5)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x, y + h * 0.82);
+  ctx.quadraticCurveTo(x + w * 0.3, y + h * 0.78, x + w * 0.55, y + h * 0.84);
+  ctx.quadraticCurveTo(x + w * 0.8, y + h * 0.9, x + w, y + h * 0.82);
+  ctx.stroke();
+  // Mercusuar kecil di kejauhan
+  ctx.fillStyle = '#0c1420';
+  ctx.fillRect(x + w * 0.74, y + h * 0.42, 10, h * 0.4);
+  ctx.fillStyle = '#7d2e3d';
+  ctx.fillRect(x + w * 0.74, y + h * 0.42, 10, 8);
+  // Penjaga: jubah, wajah, janggut, lentera menyala
   ctx.fillStyle = '#0c1420';
   ctx.beginPath();
-  ctx.arc(x + w / 2, y + h * 0.32, w * 0.16, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(x + w * 0.28, y + h);
-  ctx.quadraticCurveTo(x + w * 0.5, y + h * 0.45, x + w * 0.72, y + h);
+  ctx.moveTo(x + w * 0.2, y + h);
+  ctx.quadraticCurveTo(x + w * 0.38, y + h * 0.5, x + w * 0.58, y + h);
   ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#e8b98a';
+  ctx.beginPath();
+  ctx.arc(x + w * 0.38, y + h * 0.4, w * 0.11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#d8d8d8';
+  ctx.beginPath();
+  ctx.arc(x + w * 0.38, y + h * 0.48, w * 0.09, 0, Math.PI);
   ctx.fill();
   ctx.fillStyle = PALETTE.glow;
   ctx.beginPath();
-  ctx.arc(x + w * 0.72, y + h * 0.55, 10, 0, Math.PI * 2);
+  ctx.arc(x + w * 0.62, y + h * 0.6, 9, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = 'rgba(255,179,71,0.25)';
   ctx.beginPath();
-  ctx.arc(x + w * 0.72, y + h * 0.55, 26, 0, Math.PI * 2);
+  ctx.arc(x + w * 0.62, y + h * 0.6, 24, 0, Math.PI * 2);
   ctx.fill();
 }
 
@@ -136,7 +193,7 @@ export function drawRani(ctx, x, y, s, talking) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
-  // Gaun
+  // Gaun dengan lipatan + sabuk emas
   ctx.fillStyle = PALETTE.raniDress;
   ctx.beginPath();
   ctx.moveTo(-16, 0);
@@ -145,6 +202,16 @@ export function drawRani(ctx, x, y, s, talking) {
   ctx.quadraticCurveTo(20, -52, 16, 0);
   ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-6, -58);
+  ctx.quadraticCurveTo(-8, -30, -6, -4);
+  ctx.moveTo(6, -58);
+  ctx.quadraticCurveTo(8, -30, 6, -4);
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.gold;
+  ctx.fillRect(-14, -34, 28, 4);
   // Kerah putih
   ctx.fillStyle = '#e8dcc0';
   ctx.beginPath();
@@ -154,7 +221,7 @@ export function drawRani(ctx, x, y, s, talking) {
   ctx.lineTo(0, -66);
   ctx.closePath();
   ctx.fill();
-  // Kepala + sanggul
+  // Kepala + sanggul + jepit emas + wajah
   ctx.fillStyle = '#e8b98a';
   ctx.beginPath();
   ctx.arc(0, -76, 11, 0, Math.PI * 2);
@@ -166,6 +233,21 @@ export function drawRani(ctx, x, y, s, talking) {
   ctx.beginPath();
   ctx.arc(0, -88, 6, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = PALETTE.gold;
+  ctx.beginPath();
+  ctx.arc(5, -88, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#241811';
+  ctx.beginPath();
+  ctx.arc(-4, -77, 1.6, 0, Math.PI * 2);
+  ctx.arc(4, -77, 1.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#8a4a3a';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-2, -70);
+  ctx.quadraticCurveTo(0, -68, 2, -70);
+  ctx.stroke();
   // Lengan menunjuk / memegang buku
   ctx.strokeStyle = '#e8b98a';
   ctx.lineWidth = 4;
@@ -199,15 +281,32 @@ export function drawBimo(ctx, x, y, s, walking, dir) {
   ctx.quadraticCurveTo(14, -40, 12, 0);
   ctx.closePath();
   ctx.fill();
+  // Kancing mantel + saku
+  ctx.fillStyle = PALETTE.gold;
+  ctx.beginPath();
+  ctx.arc(0, -38, 2, 0, Math.PI * 2);
+  ctx.arc(0, -28, 2, 0, Math.PI * 2);
+  ctx.arc(0, -18, 2, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#e8b98a';
   ctx.beginPath();
   ctx.arc(0, -60, 10, 0, Math.PI * 2);
   ctx.fill();
+  // Mata + kumis
+  ctx.fillStyle = '#241811';
+  ctx.beginPath();
+  ctx.arc(-3.5, -61, 1.5, 0, Math.PI * 2);
+  ctx.arc(3.5, -61, 1.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#3a2a18';
+  ctx.fillRect(-5, -56, 10, 2.5);
   ctx.fillStyle = '#2e4a6b';
   ctx.fillRect(-13, -68, 26, 6);
   ctx.beginPath();
   ctx.arc(0, -66, 11, Math.PI, 0);
   ctx.fill();
+  ctx.fillStyle = PALETTE.gold;
+  ctx.fillRect(-13, -64, 26, 2);
   ctx.restore();
 }
 
